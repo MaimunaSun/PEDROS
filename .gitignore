@@ -1,0 +1,14 @@
+# Environment variables
+.env
+backend/.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+backend/venv/
+# Test databases
+test_pedros.db
+*.sqlite
