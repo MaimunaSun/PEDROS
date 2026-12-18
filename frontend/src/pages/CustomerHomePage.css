@@ -1,0 +1,280 @@
+/* =========================================
+   CUSTOMER HOME PAGE
+========================================= */
+
+.customer-home {
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  color: #222;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.customer-home-header {
+  background: #d71920;
+  color: #ffffff;
+  padding: 30px 8% 65px;
+}
+
+
+/* BRAND */
+
+.customer-home-brand {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+}
+
+.customer-home-brand span {
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+
+/* WELCOME MESSAGE */
+
+.customer-home-welcome {
+  max-width: 750px;
+  margin: 65px auto 0;
+  text-align: center;
+}
+
+.customer-home-eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.customer-home-welcome h1 {
+  font-size: 52px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.customer-home-welcome > p:last-child {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.customer-home-main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 35px auto 50px;
+  padding: 0 25px;
+  flex: 1;
+}
+
+.customer-home-intro {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.customer-home-intro h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.customer-home-intro p {
+  color: #666;
+}
+
+
+/* =========================================
+   CUSTOMER OPTION CARDS
+========================================= */
+
+.customer-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.customer-option {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 12px;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.customer-option:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.customer-option-number {
+  color: #d71920;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.customer-option h2 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.customer-option p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.customer-home-button {
+  background: #d71920;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: auto;
+  transition: background 0.2s ease;
+}
+
+.customer-home-button:hover {
+  background: #ad1118;
+}
+
+.customer-home-button span {
+  font-size: 20px;
+}
+
+.customer-track-button {
+  background: #333333;
+}
+
+.customer-track-button:hover {
+  background: #111111;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.customer-home-footer {
+  background: #ffffff;
+  border-top: 1px solid #eeeeee;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #666;
+  font-size: 13px;
+}
+
+.customer-home-footer p {
+  margin: 0;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+  .customer-home-header {
+    padding: 25px 6% 55px;
+  }
+
+  .customer-home-welcome {
+    margin-top: 50px;
+  }
+
+  .customer-home-welcome h1 {
+    font-size: 40px;
+  }
+
+  .customer-options {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-option {
+    min-height: 230px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .customer-home-header {
+    padding: 22px 20px 50px;
+  }
+
+  .customer-home-brand {
+    font-size: 25px;
+  }
+
+  .customer-home-welcome {
+    margin-top: 45px;
+  }
+
+  .customer-home-welcome h1 {
+    font-size: 32px;
+  }
+
+  .customer-home-welcome > p:last-child {
+    font-size: 14px;
+  }
+
+  .customer-home-main {
+    padding: 0 15px;
+  }
+
+  .customer-home-intro h2 {
+    font-size: 22px;
+  }
+
+  .customer-option {
+    padding: 25px;
+  }
+
+  .customer-option h2 {
+    font-size: 22px;
+  }
+
+  .customer-home-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+}

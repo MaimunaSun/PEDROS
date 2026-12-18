@@ -1,3 +1,4 @@
+import "./CustomerPage.css";
 import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
@@ -264,11 +265,19 @@ function CustomerPage() {
   // ==========================================
 
   if (loading) {
-    return <p>Loading menu...</p>
+    return (
+      <div className="customer-message">
+        <p>Loading menu...</p>
+      </div>
+    )
   }
 
   if (error) {
-    return <p>{error}</p>
+    return (
+      <div className="customer-message customer-error">
+        <p>{error}</p>
+      </div>
+    )
   }
 
 
@@ -278,44 +287,60 @@ function CustomerPage() {
 
   return (
 
-    <div>
+    <div className="customer-page">
 
-      <h1>{storeName}</h1>
+      {/* PAGE HEADER */}
+      <div className="customer-header">
 
-      <p>Welcome! Browse our menu and place your order.</p>
+        <h1>{storeName}</h1>
+
+        <p>Welcome! Browse our menu and place your order.</p>
+
+      </div>
 
 
       {/* ======================================
           SHOPPING CART
       ====================================== */}
 
-      <section>
+      <section className="customer-cart">
 
         <h2>Your Cart</h2>
 
         {cart.length === 0 ? (
 
-          <p>Your cart is empty.</p>
+          <p className="customer-empty-cart">
+            Your cart is empty.
+          </p>
 
         ) : (
 
-          <div>
+          <div className="customer-cart-content">
 
             {cart.map(item => (
 
-              <div key={item.menu_item_id}>
+              <div
+                className="customer-cart-item"
+                key={item.menu_item_id}
+              >
 
                 <h3>{item.item_name}</h3>
 
-                <div>
+                <div className="customer-quantity-controls">
 
-                  <button onClick={() => decreaseQuantity(item.menu_item_id)}>
+                  <button
+                    className="customer-quantity-button"
+                    onClick={() => decreaseQuantity(item.menu_item_id)}
+                  >
                     −
                   </button>
 
-                  <span> {item.quantity} </span>
+                  <span>{item.quantity}</span>
 
-                  <button onClick={() => increaseQuantity(item.menu_item_id)}>
+                  <button
+                    className="customer-quantity-button"
+                    onClick={() => increaseQuantity(item.menu_item_id)}
+                  >
                     +
                   </button>
 
@@ -325,7 +350,10 @@ function CustomerPage() {
                   Subtotal: R{(Number(item.price) * item.quantity).toFixed(2)}
                 </p>
 
-                <button onClick={() => removeFromCart(item.menu_item_id)}>
+                <button
+                  className="customer-remove-button"
+                  onClick={() => removeFromCart(item.menu_item_id)}
+                >
                   Remove
                 </button>
 
@@ -333,7 +361,9 @@ function CustomerPage() {
 
             ))}
 
-            <h3>Cart Total: R{cartTotal.toFixed(2)}</h3>
+            <h3 className="customer-cart-total">
+              Cart Total: R{cartTotal.toFixed(2)}
+            </h3>
 
           </div>
 
@@ -346,73 +376,99 @@ function CustomerPage() {
           MENU CATEGORIES AND ITEMS
       ====================================== */}
 
-      {categories.map(category => {
+      <div className="customer-menu">
 
-        const categoryItems = menuItems.filter(
-          item => item.category_name === category.category_name
-        )
+        <h2 className="customer-menu-heading">
+          Our Menu
+        </h2>
 
-        return (
+        {categories.map(category => {
 
-          <section key={category.category_id}>
+          const categoryItems = menuItems.filter(
+            item => item.category_name === category.category_name
+          )
 
-            <h2>{category.category_name}</h2>
+          return (
 
-            {categoryItems.length === 0 ? (
+            <section
+              className="customer-category"
+              key={category.category_id}
+            >
 
-              <p>No items currently available in this category.</p>
+              <h2>{category.category_name}</h2>
 
-            ) : (
+              {categoryItems.length === 0 ? (
 
-              <div>
+                <p className="customer-empty-category">
+                  No items currently available in this category.
+                </p>
 
-                {categoryItems.map(item => (
+              ) : (
 
-                  <div key={item.menu_item_id}>
+                <div className="customer-menu-grid">
 
-                    <h3>{item.item_name}</h3>
+                  {categoryItems.map(item => (
 
-                    <p>{item.description}</p>
+                    <div
+                      className="customer-menu-card"
+                      key={item.menu_item_id}
+                    >
 
-                    <p>R{Number(item.price).toFixed(2)}</p>
+                      <h3>{item.item_name}</h3>
 
-                    {item.is_available ? (
+                      <p className="customer-item-description">
+                        {item.description}
+                      </p>
 
-                      <button onClick={() => addToCart(item)}>
-                        Add to Cart
-                      </button>
+                      <p className="customer-item-price">
+                        R{Number(item.price).toFixed(2)}
+                      </p>
 
-                    ) : (
+                      {item.is_available ? (
 
-                      <button disabled>
-                        Unavailable
-                      </button>
+                        <button
+                          className="customer-add-button"
+                          onClick={() => addToCart(item)}
+                        >
+                          Add to Cart
+                        </button>
 
-                    )}
+                      ) : (
 
-                  </div>
+                        <button
+                          className="customer-unavailable-button"
+                          disabled
+                        >
+                          Unavailable
+                        </button>
 
-                ))}
+                      )}
 
-              </div>
+                    </div>
 
-            )}
+                  ))}
 
-          </section>
+                </div>
 
-        )
-      })}
+              )}
+
+            </section>
+
+          )
+        })}
+
+      </div>
 
 
       {/* ======================================
           CHECKOUT
       ====================================== */}
 
-      <section>
+      <section className="customer-checkout">
 
         <h2>Checkout</h2>
 
-        <div>
+        <div className="customer-form-group">
 
           <label>First Name</label>
 
@@ -425,7 +481,7 @@ function CustomerPage() {
 
         </div>
 
-        <div>
+        <div className="customer-form-group">
 
           <label>Mobile Number</label>
 
@@ -438,7 +494,7 @@ function CustomerPage() {
 
         </div>
 
-        <h3>
+        <h3 className="customer-checkout-total">
           Order Total: R{
             orderConfirmation
               ? Number(orderConfirmation.total_amount).toFixed(2)
@@ -447,12 +503,15 @@ function CustomerPage() {
         </h3>
 
         {checkoutError && (
-          <p style={{ color: 'red' }}>
+
+          <p className="customer-checkout-error">
             {checkoutError}
           </p>
+
         )}
 
         <button
+          className="customer-place-order-button"
           onClick={handleCheckout}
           disabled={cart.length === 0 || submitting}
         >
@@ -468,7 +527,7 @@ function CustomerPage() {
 
       {orderConfirmation && (
 
-        <div>
+        <div className="customer-confirmation">
 
           <h3>Order Placed Successfully!</h3>
 

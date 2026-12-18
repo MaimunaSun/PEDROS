@@ -1,3 +1,4 @@
+import "./OrderTrackingPage.css";
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { trackOrder } from '../services/orderService'
@@ -11,6 +12,10 @@ function OrderTrackingPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [isTracking, setIsTracking] = useState(false)
+
+  // ==========================================
+  // TRACK ORDER
+  // ==========================================
 
   const handleTrackOrder = async (event) => {
     event.preventDefault()
@@ -38,88 +43,198 @@ function OrderTrackingPage() {
     }
   }
 
-  // Automatically refresh order details every 10 seconds
-useEffect(() => {
-  if (!isTracking) return
 
-  const refreshOrder = async () => {
-    try {
-      const updatedOrder = await trackOrder(storeId, orderNumber.trim())
+  // ==========================================
+  // AUTOMATICALLY REFRESH ORDER EVERY 10 SECONDS
+  // ==========================================
 
-      setOrder(updatedOrder)
-      setError('')
-    } catch (error) {
-      setError(error.message)
+  useEffect(() => {
+    if (!isTracking) return
+
+    const refreshOrder = async () => {
+      try {
+        const updatedOrder = await trackOrder(storeId, orderNumber.trim())
+
+        setOrder(updatedOrder)
+        setError('')
+      } catch (error) {
+        setError(error.message)
+      }
     }
-  }
 
-  const interval = setInterval(refreshOrder, 10000)
+    const interval = setInterval(refreshOrder, 10000)
 
-  return () => clearInterval(interval)
-}, [isTracking, storeId, orderNumber])
+    return () => clearInterval(interval)
+
+  }, [isTracking, storeId, orderNumber])
+
+
+  // ==========================================
+  // PAGE INTERFACE
+  // ==========================================
 
   return (
+
     <div className="order-tracking-page">
 
-      <h1>Track Your Order</h1>
+      {/* HEADER */}
+      <header className="tracking-header">
 
-      <p>Enter your order number to check its current status.</p>
-
-      <form onSubmit={handleTrackOrder}>
-        <input
-          type="text"
-          placeholder="Enter your order number (e.g. PED-12E70E31)"
-          value={orderNumber}
-          onChange={(event) => setOrderNumber(event.target.value)}
-        />
-
-        <button type="submit" disabled={loading}>
-          {loading ? 'Searching...' : 'Track Order'}
-        </button>
-      </form>
-
-      {error && (
-        <p className="error-message">{error}</p>
-      )}
-
-      {order && (
-        <div className="order-details">
-
-          <h2>Order Details</h2>
-
-          <p><strong>Order Number:</strong> {order.order_number}</p>
-
-          <p><strong>Customer:</strong> {order.customer_name}</p>
-
-          <p><strong>Store:</strong> {order.store_name}</p>
-
-          <p><strong>Status:</strong> {order.order_status}</p>
-
-          <h3>Items Ordered</h3>
-
-          {order.items.map((item, index) => (
-            <div key={index}>
-              <p>
-                {item.item_name} × {item.quantity}
-                {' - '}
-                R{Number(item.subtotal).toFixed(2)}
-              </p>
-            </div>
-          ))}
-
-          <h3>Total: R{Number(order.total_amount).toFixed(2)}</h3>
-
+        <div className="tracking-brand">
+          PEDROS
+          <span>ORDER AHEAD</span>
         </div>
-      )}
 
-      <button
-        type="button"
-        onClick={() => navigate(`/customer/${storeId}`)}
-      >
-        Back
-      </button>
+        <div className="tracking-welcome">
+          <p>ORDER STATUS</p>
+          <h1>Track Your Order</h1>
+          <span>
+            Follow your order as it is prepared for collection.
+          </span>
+        </div>
+
+      </header>
+
+
+      {/* MAIN CONTENT */}
+      <main className="tracking-main">
+
+        {/* ORDER NUMBER SEARCH */}
+        <section className="tracking-search-card">
+
+          <h2>Find Your Order</h2>
+
+          <p>
+            Enter the order number provided when you placed your order.
+          </p>
+
+          <form
+            className="tracking-form"
+            onSubmit={handleTrackOrder}
+          >
+
+            <input
+              type="text"
+              placeholder="Enter your order number (e.g. PED-12E70E31)"
+              value={orderNumber}
+              onChange={(event) => setOrderNumber(event.target.value)}
+            />
+
+            <button type="submit" disabled={loading}>
+              {loading ? 'Searching...' : 'Track Order'}
+            </button>
+
+          </form>
+
+          {error && (
+            <p className="tracking-error">
+              {error}
+            </p>
+          )}
+
+        </section>
+
+
+        {/* ORDER DETAILS */}
+        {order && (
+
+          <section className="tracking-details-card">
+
+            <div className="tracking-details-heading">
+
+              <div>
+                <p className="tracking-label">ORDER DETAILS</p>
+                <h2>{order.order_number}</h2>
+              </div>
+
+              <span className="tracking-status">
+                {order.order_status}
+              </span>
+
+            </div>
+
+
+            {/* CUSTOMER AND STORE INFORMATION */}
+            <div className="tracking-information">
+
+              <div>
+                <span>Customer</span>
+                <strong>{order.customer_name}</strong>
+              </div>
+
+              <div>
+                <span>Store</span>
+                <strong>{order.store_name}</strong>
+              </div>
+
+            </div>
+
+
+            {/* ORDERED ITEMS */}
+            <div className="tracking-items">
+
+              <h3>Items Ordered</h3>
+
+              {order.items.map((item, index) => (
+
+                <div className="tracking-item" key={index}>
+
+                  <span>
+                    {item.item_name} × {item.quantity}
+                  </span>
+
+                  <strong>
+                    R{Number(item.subtotal).toFixed(2)}
+                  </strong>
+
+                </div>
+
+              ))}
+
+            </div>
+
+
+            {/* TOTAL */}
+            <div className="tracking-total">
+
+              <span>Order Total</span>
+
+              <strong>
+                R{Number(order.total_amount).toFixed(2)}
+              </strong>
+
+            </div>
+
+
+            <p className="tracking-refresh-note">
+              Order information refreshes automatically every 10 seconds.
+            </p>
+
+          </section>
+
+        )}
+
+
+        {/* BACK BUTTON */}
+        <button
+          type="button"
+          className="tracking-back-button"
+          onClick={() => navigate(`/customer/${storeId}`)}
+        >
+          ← Back to Customer Home
+        </button>
+
+      </main>
+
+
+      {/* FOOTER */}
+      <footer className="tracking-footer">
+        <p>Freshly prepared. Ready when you are.</p>
+        <span>© Pedros Order-Ahead</span>
+      </footer>
 
     </div>
+
   )
 }
 

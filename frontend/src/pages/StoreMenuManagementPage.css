@@ -1,0 +1,373 @@
+/* =========================================
+   STORE MENU MANAGEMENT
+========================================= */
+
+.store-menu-management {
+  min-height: 100vh;
+  background: #f5f5f5;
+  color: #222;
+  padding-bottom: 40px;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.store-menu-management > h1 {
+  background: #d71920;
+  color: white;
+  font-size: 42px;
+  font-weight: 900;
+  text-align: center;
+  padding: 65px 20px 20px;
+  margin: 0;
+}
+
+.store-menu-management > h2:first-of-type {
+  background: #d71920;
+  color: white;
+  text-align: center;
+  font-size: 22px;
+  padding: 0 20px 15px;
+  margin: 0;
+}
+
+.store-menu-management > p {
+  background: #d71920;
+  color: white;
+  text-align: center;
+  padding: 0 20px 55px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   MAIN SECTIONS
+========================================= */
+
+.store-menu-management > section {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.store-menu-management > section > h2 {
+  font-size: 25px;
+  margin-bottom: 25px;
+  color: #222;
+  border-bottom: 2px solid #d71920;
+  padding-bottom: 15px;
+}
+
+.store-menu-management h3 {
+  font-size: 19px;
+  margin: 22px 0 15px;
+}
+
+.store-menu-management h4 {
+  font-size: 17px;
+}
+
+
+/* =========================================
+   FORMS
+========================================= */
+
+.store-menu-management form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 15px 0 25px;
+}
+
+.store-menu-management label {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.store-menu-management input,
+.store-menu-management select,
+.store-menu-management textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dddddd;
+  border-radius: 7px;
+  background: white;
+  color: #222;
+  font-size: 15px;
+  outline: none;
+}
+
+.store-menu-management input:focus,
+.store-menu-management select:focus,
+.store-menu-management textarea:focus {
+  border-color: #d71920;
+  box-shadow: 0 0 0 3px rgba(215, 25, 32, 0.1);
+}
+
+.store-menu-management textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.store-menu-management button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  background: #d71920;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.store-menu-management button:hover {
+  background: #ad1118;
+}
+
+.store-menu-management button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   CATEGORY MANAGEMENT
+========================================= */
+
+.store-menu-management > section:first-of-type > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  background: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+}
+
+.store-menu-management > section:first-of-type > div h4 {
+  margin: 0;
+  flex: 1;
+}
+
+.store-menu-management > section:first-of-type > div form {
+  width: 100%;
+}
+
+.store-menu-management > section:first-of-type > div button {
+  font-size: 12px;
+  padding: 10px 14px;
+}
+
+
+/* =========================================
+   ADD MENU ITEM SECTION
+========================================= */
+
+.store-menu-management .menu-management-section {
+  border-top: 4px solid #d71920;
+}
+
+.store-menu-management .menu-management-section form {
+  max-width: 750px;
+}
+
+
+/* =========================================
+   MENU ITEMS SECTION
+========================================= */
+
+.store-menu-management > section:last-of-type > div {
+  margin-top: 25px;
+}
+
+.store-menu-management > section:last-of-type > div > h3 {
+  color: #d71920;
+  font-size: 21px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #eeeeee;
+}
+
+
+/* Individual menu item cards */
+
+.store-menu-management > section:last-of-type > div > div {
+  background: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 9px;
+  padding: 22px;
+  margin: 15px 0;
+}
+
+.store-menu-management > section:last-of-type > div > div h4 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.store-menu-management > section:last-of-type > div > div p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.store-menu-management > section:last-of-type > div > div p:nth-of-type(2) {
+  color: #d71920;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+
+/* Menu item action buttons */
+
+.store-menu-management > section:last-of-type > div > div > button {
+  margin: 6px 8px 0 0;
+}
+
+.store-menu-management > section:last-of-type > div > div > button:nth-of-type(2) {
+  background: #333333;
+}
+
+.store-menu-management > section:last-of-type > div > div > button:nth-of-type(2):hover {
+  background: #111111;
+}
+
+
+/* =========================================
+   EDIT ITEM FORM
+========================================= */
+
+.store-menu-management > section:last-of-type form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #eeeeee;
+}
+
+.store-menu-management > section:last-of-type form h4 {
+  color: #d71920;
+}
+
+
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+========================================= */
+
+.store-menu-management .success-message {
+  background: #e8f5ec;
+  color: #198754;
+  padding: 12px 15px;
+  border-radius: 7px;
+  margin: 12px 0;
+}
+
+.store-menu-management .error-message {
+  background: #fff0f0;
+  color: #c62828;
+  padding: 12px 15px;
+  border-radius: 7px;
+  margin: 12px 0;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.store-menu-management > button:last-child {
+  display: block;
+  max-width: 1100px;
+  margin: 30px auto;
+  background: #333333;
+}
+
+.store-menu-management > button:last-child:hover {
+  background: #111111;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+  .store-menu-management > h1 {
+    font-size: 34px;
+  }
+
+  .store-menu-management > section {
+    margin: 25px 18px;
+    padding: 22px;
+  }
+
+  .store-menu-management > section:first-of-type > div {
+    align-items: flex-start;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .store-menu-management > h1 {
+    font-size: 29px;
+    padding-top: 45px;
+  }
+
+  .store-menu-management > h2:first-of-type {
+    font-size: 19px;
+  }
+
+  .store-menu-management > p {
+    font-size: 14px;
+    padding-bottom: 40px;
+  }
+
+  .store-menu-management > section {
+    margin: 18px 12px;
+    padding: 18px;
+  }
+
+  .store-menu-management > section > h2 {
+    font-size: 21px;
+  }
+
+  .store-menu-management button {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  .store-menu-management > section:first-of-type > div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .store-menu-management > section:last-of-type > div > div {
+    padding: 17px;
+  }
+
+  .store-menu-management > button:last-child {
+    margin: 25px 12px;
+    width: calc(100% - 24px);
+  }
+
+}
