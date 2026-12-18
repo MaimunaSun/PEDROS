@@ -12,3 +12,21 @@ backend/venv/
 # Test databases
 test_pedros.db
 *.sqlite
+
+# Pytest
+.pytest_cache/
+
+# Node.js
+node_modules/
+frontend/node_modules/
+
+# Build files
+dist/
+frontend/dist/
+
+# IDE
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db

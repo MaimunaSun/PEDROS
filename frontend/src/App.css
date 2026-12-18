@@ -1,0 +1,281 @@
+/* Main application */
+.app {
+  min-height: 100vh;
+  background-color: #fafafa;
+}
+
+/* Header */
+.header {
+  background-color: #ffffff;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.brand h1 {
+  color: #d71920;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.brand span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #333333;
+}
+
+.header-tagline {
+  color: #555555;
+  font-size: 14px;
+}
+
+/* Main content */
+.main-content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 30px;
+}
+
+/* Welcome section */
+.welcome-section {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.eyebrow {
+  color: #d71920;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.welcome-section h2 {
+  font-size: 58px;
+  line-height: 1.1;
+  margin: 20px 0;
+  color: #222222;
+}
+
+.welcome-section h2 span {
+  color: #d71920;
+}
+
+.welcome-description {
+  color: #666666;
+  font-size: 17px;
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+/* Selection sections */
+.selection-section {
+  margin-bottom: 55px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.step-number {
+  font-size: 30px;
+  font-weight: 900;
+  color: #d71920;
+}
+
+.section-heading h3 {
+  font-size: 22px;
+  margin: 0 0 5px;
+  color: #222222;
+}
+
+.section-heading p {
+  color: #777777;
+  margin: 0;
+}
+
+/* Store cards */
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.store-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px;
+  background: #ffffff;
+  border: 2px solid #eeeeee;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.store-card:hover {
+  border-color: #d71920;
+  transform: translateY(-3px);
+}
+
+.store-card.selected {
+  border-color: #d71920;
+  background-color: #fff5f5;
+}
+
+.store-icon {
+  font-size: 30px;
+}
+
+.store-details {
+  flex: 1;
+}
+
+.store-details h4 {
+  font-size: 19px;
+  margin: 0 0 5px;
+  color: #222222;
+}
+
+.store-details p {
+  margin: 0 0 7px;
+  color: #555555;
+}
+
+.store-details span {
+  font-size: 13px;
+  color: #888888;
+}
+
+.selection-indicator {
+  color: #d71920;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Role cards */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.role-card {
+  background: #ffffff;
+  border: 2px solid #eeeeee;
+  border-radius: 12px;
+  padding: 28px 20px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.role-card:hover {
+  border-color: #d71920;
+  transform: translateY(-3px);
+}
+
+.role-card.selected {
+  border-color: #d71920;
+  background-color: #fff5f5;
+}
+
+.role-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.role-card h4 {
+  font-size: 18px;
+  margin: 0 0 12px;
+  color: #222222;
+}
+
+.role-card p {
+  font-size: 13px;
+  color: #777777;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.role-indicator {
+  color: #d71920;
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* Continue button */
+.continue-section {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.continue-button {
+  background-color: #d71920;
+  color: #ffffff;
+  border: none;
+  padding: 16px 55px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.continue-button:hover:not(:disabled) {
+  background-color: #ad1118;
+}
+
+.continue-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.continue-section p {
+  color: #888888;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* Footer */
+.footer {
+  background-color: #222222;
+  color: #ffffff;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .welcome-section h2 {
+    font-size: 42px;
+  }
+
+  .store-grid,
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
